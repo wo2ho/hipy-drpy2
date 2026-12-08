@@ -2,7 +2,7 @@ name: Sync GitHub Repos to Subfolders and unzip to master
 
 on:
   schedule:
-    - cron: '0 0 * * *'   # 每天 UTC 0 点（北京时间 8 点）
+    - cron: '0 */2 * * *'   # 每 2 小时一次（UTC 偶数点整，对应北京时间 8、10、12... 点）
   workflow_dispatch:
 
 env:
@@ -64,6 +64,7 @@ jobs:
             [jaychouqq]="https://github.com/wliqi495-create/jaychouqq.git"
             [loleis]="https://github.com/loleis/pro.git"
             [hogo18]="https://github.com/hogo18/box.git"
+            [maoystv6]="https://github.com/maoystv/6.git"
           )
 
           for name in "${!repos[@]}"; do
@@ -90,7 +91,7 @@ jobs:
 
       - name: Fix timestamps（安全版）
         run: |
-          dirs="dr tvbox T4 wzxxcz Tomorrow aa999ok sky4726 ediart lemonguo121 leexuben yjl zheng1976 FGBLH yihad168 cpu_iy cpu_iy2 reF1nd bd catvod jaychouqq _posts loleis hogo18"
+          dirs="dr tvbox T4 wzxxcz Tomorrow aa999ok sky4726 ediart lemonguo121 leexuben yjl zheng1976 FGBLH yihad168 cpu_iy cpu_iy2 reF1nd bd catvod jaychouqq _posts loleis hogo18 maoystv6"
           for d in $dirs; do
             [ -d "$d" ] || continue
             find "$d" -type f -print0
@@ -132,6 +133,15 @@ jobs:
         run: |
           if [ -d "gitee-source" ]; then
             cd gitee-source
+            for file in *.zip; do
+              [ -e "$file" ] || continue
+              unzip -o "$file"
+            done
+            cd ..
+          fi
+          # 新增仓库若自带 zip 也一并解压（目录名 maoystv6）
+          if [ -d "maoystv6" ]; then
+            cd maoystv6
             for file in *.zip; do
               [ -e "$file" ] || continue
               unzip -o "$file"
