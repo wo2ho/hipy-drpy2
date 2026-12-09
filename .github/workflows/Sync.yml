@@ -2,7 +2,7 @@ name: Sync GitHub Repos to Subfolders and unzip to master
 
 on:
   schedule:
-    - cron: '0 */2 * * *'   # 每 2 小时一次（UTC 偶数点整，对应北京时间 8、10、12... 点）
+    - cron: '0 0 * * *'   # 每天 UTC 0 点（北京时间 8 点）更新一次
   workflow_dispatch:
 
 env:
@@ -65,6 +65,7 @@ jobs:
             [loleis]="https://github.com/loleis/pro.git"
             [hogo18]="https://github.com/hogo18/box.git"
             [maoystv6]="https://github.com/maoystv/6.git"
+            [tvbox_py]="https://github.com/zc1230/tvbox-py.git"
           )
 
           for name in "${!repos[@]}"; do
@@ -77,7 +78,17 @@ jobs:
             }
 
             mkdir -p "$name"
-            rsync -a --exclude='.git' temp-"$name"/ "$name"/
+            if [ "$name" = "tvbox_py" ]; then
+              # 只同步 sources 子目录内容到 tvbox_py 文件夹
+              if [ -d "temp-$name/sources" ]; then
+                rsync -a --exclude='.git' "temp-$name/sources/" "$name"/
+              else
+                echo "⚠️ $name 中未找到 sources 目录，同步整个仓库"
+                rsync -a --exclude='.git' temp-"$name"/ "$name"/
+              fi
+            else
+              rsync -a --exclude='.git' temp-"$name"/ "$name"/
+            fi
             rm -rf temp-"$name"
           done
 
@@ -91,7 +102,7 @@ jobs:
 
       - name: Fix timestamps（安全版）
         run: |
-          dirs="dr tvbox T4 wzxxcz Tomorrow aa999ok sky4726 ediart lemonguo121 leexuben yjl zheng1976 FGBLH yihad168 cpu_iy cpu_iy2 reF1nd bd catvod jaychouqq _posts loleis hogo18 maoystv6"
+          dirs="dr tvbox T4 wzxxcz Tomorrow aa999ok sky4726 ediart lemonguo121 leexuben yjl zheng1976 FGBLH yihad168 cpu_iy cpu_iy2 reF1nd bd catvod jaychouqq _posts loleis hogo18 maoystv6 tvbox_py"
           for d in $dirs; do
             [ -d "$d" ] || continue
             find "$d" -type f -print0
@@ -142,6 +153,15 @@ jobs:
           # 新增仓库若自带 zip 也一并解压（目录名 maoystv6）
           if [ -d "maoystv6" ]; then
             cd maoystv6
+            for file in *.zip; do
+              [ -e "$file" ] || continue
+              unzip -o "$file"
+            done
+            cd ..
+          fi
+          # tvbox_py 若带 zip 也一并解压
+          if [ -d "tvbox_py" ]; then
+            cd tvbox_py
             for file in *.zip; do
               [ -e "$file" ] || continue
               unzip -o "$file"
