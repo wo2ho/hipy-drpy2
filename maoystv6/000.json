@@ -162,17 +162,40 @@
       "type": 3,
       "api": "./PY/影探聚合.py"
     },
-    {
-"key": "懂骗_py",
-"name": "💝分享懂片", 
-"type": 3,
-"api": "./PY/懂片.py"
-},
-    {
-      "key": "片帝.py",
-      "name": "💝分享片帝",
+   {
+            "key": "sz4k",
+            "name": "💝分享山楂",
+            "type": 3,
+            "api": "./PY/山楂.py",
+            "searchable": 1,
+            "quickSearch": 0,
+            "filterable": 0
+        },
+        {
+            "key": "gg4k",
+            "name": "💝分享咕咕",
+            "type": 3,
+            "api": "./PY/咕噜噜.py",
+            "searchable": 1,
+            "quickSearch": 0,
+            "filterable": 0
+        },
+        {
+            "key": "xxgys",
+            "name": "💝分享西西",
+            "type": 3,
+            "api": "./JS/西瓜影视.js",
+            "searchable": 1,
+            "quickSearch": 0,
+            "filterable": 0
+        },
+        {
+      "key": "片库.js",
+      "name": "💝分享片库",
       "type": 3,
-      "api": "./PY/片帝4K.py"
+      "api": "./JS/片库.js",
+      "changeable": 0,
+      "searchable": 1
     },
     {
       "key": "hT.py",
@@ -183,20 +206,13 @@
       "quickSearch": 1,
       "filterable": 0
     },
-    {
-            "key": "mnyy",
-            "name": "💝分享米诺",
-            "type": 3,
-            "api": "./PY/分享者mino.py",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 0
-        },
    
         {
       "key": "GZ",
       "name": "💝分享瓜子",
       "type": 3,
+      "changeable": 0,
+      "searchable": 1,
       "api": "./PY/瓜子APP.py"
     },
         {
