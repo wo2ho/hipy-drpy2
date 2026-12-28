@@ -123,13 +123,7 @@
    "order_num": 5,
    "ext": ""
   },
-
-	{
-            "key": "椰子",
-            "name": "💝分享椰子",
-            "type": 3,
-            "api": "https://pan.szfx.top/down.php/00d2c2b1f00269354f1ec838663fa8f2.py"
-        },
+  
   {
             "key": "mqxhtv",
             "name": "💝分享星河",
@@ -140,10 +134,16 @@
             "filterable": 0
         },
         {
+            "key": "椰子",
+            "name": "💝分享椰子",
+            "type": 3,
+            "api": "./PY/椰子.py"
+        },
+        {
             "key": "zy4ktv",
             "name": "💝分享追忆",
             "type": 3,
-            "api": "https://pan.szfx.top/down.php/df8416dcdee4dab62d8dd3c3a8e43831.py",
+            "api": "./PY/分享追忆.py",
             "searchable": 1
         },
         {
@@ -232,6 +232,15 @@
         {
             "key": "xxgys",
             "name": "💝分享西西",
+            "type": 3,
+            "api": "./JS/西瓜影视.js",
+            "searchable": 1,
+            "quickSearch": 0,
+            "filterable": 0
+        },
+        {
+            "key": "pomoys",
+            "name": "💝分享pomo",
             "type": 3,
             "api": "./PY/pomo修复v2.py",
             "searchable": 1,
@@ -568,31 +577,18 @@
       "category": "综合"
     },
     {
-            "key": "王子",
-            "name": "💝分享王子",
-            "type": 3,
-            "api": "./PY/getapp3.4.6.py",
-            "searchable": 1,
-            "changeable": 1,
-            "ext": {
-                "host": "https://app.95112475.xyz",
-                "key": "5a9w6x58dsq6z3a6",
-                "dataIv": "5a9w6x58dsq6z3a6"
-            }
-        },
-        {
             "key": "茉莉Get",
             "name": "💝分享茉莉",
             "type": 3,
-            "api": "./PY/getapp3.4.6.py",
+            "api": "./py/getapp3.4.6.py",
             "searchable": 1,
             "changeable": 1,
             "ext": {
                 "host": "https://allinadmin.oss-cn-hangzhou.aliyuncs.com/bk/9.txt",
                 "key": "88689667dce61725",
-                "dataIv": "88689667dce61725"
-            }
-        },
+                "dataIv": "88689667dce61725",
+                "ua": "ExoPlayerLib/2.18.1"}},
+        {"key": "星缘","name": "💝分享星梦","type": 3,"api": "./py/getapp3.4.6.py","searchable": 1,"changeable": 1,"ext": {"host": "https://ys.vidz.asia/yz.txt","key": "29f93259f461f29c","dataIv": "29f93259f461f29c"}},
         {
       "key": "独播库_async",
       "name": "💝分享独播",
@@ -637,14 +633,6 @@
       "api": "./PY/美剧侠.py"
     },
         
-    {
-            "key": "麦田影院[AppV2]",
-            "name": "💝分享麦田",
-            "type": 3,
-            "changeable": 0,
-            "api": "./PY/AppV2.py",
-            "ext": "https://build.mt320.com/domain.json$/mtys.php/v6"
-        },
 	{
             "key": "山有木兮",
             "name": "💝分享木兮",
